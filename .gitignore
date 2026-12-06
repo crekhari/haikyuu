@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+*.log
+
+# Secrets: client secret and webhook URL live here. Never commit.
+.env
+.env.*
+!.env.example
