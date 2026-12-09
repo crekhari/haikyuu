@@ -7,10 +7,8 @@ export default defineConfig({
   envDir: '..',
   server: {
     port: 5173,
-    // Discord loads the Activity through a cloudflared tunnel.
-    allowedHosts: ['.trycloudflare.com'],
-    hmr: { clientPort: 443 },
     proxy: {
+      // server/ runs under `wrangler dev` on 3001, the same Worker code as prod.
       '/api': {
         target: 'http://localhost:3001',
         changeOrigin: true,

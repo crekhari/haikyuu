@@ -8,3 +8,11 @@ body {
   margin: 0;
   padding: 16px;
 }
+
+.build-tag {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  opacity: 0.5;
+  font-family: ui-monospace, monospace;
+}

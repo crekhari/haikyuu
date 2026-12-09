@@ -1,0 +1,32 @@
+name: deploy-server
+
+# Deploys server/ to Cloudflare Workers. Runs only when server files change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-server.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck -w server
+      # The two secrets live in Cloudflare (wrangler secret put). The public client ID comes from the repo variable.
+      - run: npx wrangler deploy --var VITE_DISCORD_CLIENT_ID:${{ vars.VITE_DISCORD_CLIENT_ID }}
+        working-directory: server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
